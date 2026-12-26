@@ -1,5 +1,4 @@
-import { ArrowRight, MessageCircle } from 'lucide-react';
-import { buildWhatsAppUrl } from '../config/siteConfig';
+import { ArrowRight } from 'lucide-react';
 import { useReveal } from '../hooks/useReveal';
 
 export function AdmissionsSection() {
@@ -31,22 +30,13 @@ export function AdmissionsSection() {
           Affordable Fees – Contact Us for Fee Details.
         </div>
 
-        <div className="mt-8 flex flex-col items-center justify-center gap-3.5 sm:flex-row">
+        <div className="mt-8 flex items-center justify-center">
           <a
             href="#contact"
             className="inline-flex min-h-[48px] items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-[#2C070D] px-8 py-3 text-sm font-semibold text-[#FBF6EE] transition-colors duration-200 hover:bg-[#4A0E17] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
           >
             <span>Enquire Now</span>
             <ArrowRight className="h-4 w-4 shrink-0" />
-          </a>
-          <a
-            href={buildWhatsAppUrl()}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex min-h-[48px] items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-white/55 bg-white/10 px-6 py-3 text-sm font-semibold text-white transition-colors duration-200 hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-          >
-            <MessageCircle className="h-4 w-4 shrink-0" />
-            <span>WhatsApp Enquiry</span>
           </a>
         </div>
       </div>

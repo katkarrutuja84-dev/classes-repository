@@ -1,35 +1,16 @@
-import { useState } from 'react';
-import { SITE_CONFIG } from '../config/siteConfig';
-
 interface SwamiEmblemProps {
   className?: string;
   variant?: 'header' | 'hero' | 'footer';
 }
 
 /**
- * Traditional spiritual lotus-and-diya emblem inspired by Shri Swami Samarth heritage.
- * Renders SITE_CONFIG.officialLogoUrl with a resilient inline SVG fallback.
+ * Clean inline SVG emblem inspired by traditional Indian spiritual motifs.
+ * Uses no external or raster image files.
  */
 export function SwamiEmblem({
   className = 'w-11 h-11',
   variant = 'header',
 }: SwamiEmblemProps) {
-  const [imgFailed, setImgFailed] = useState(false);
-
-  if (SITE_CONFIG.officialLogoUrl && !imgFailed) {
-    return (
-      <img
-        src={SITE_CONFIG.officialLogoUrl}
-        alt={`${SITE_CONFIG.nameEnglish} Logo`}
-        className={`${className} rounded-full object-cover shrink-0 ring-1 ${
-          variant === 'footer' ? 'ring-[#D9A73D]/70' : 'ring-[#B8860B]/55'
-        }`}
-        referrerPolicy="no-referrer"
-        onError={() => setImgFailed(true)}
-      />
-    );
-  }
-
   const isLight = variant === 'footer';
   const strokeMain = isLight ? '#EBD191' : '#9C3D0A';
   const strokeAccent = isLight ? '#D9A73D' : '#B8860B';
@@ -43,9 +24,8 @@ export function SwamiEmblem({
       xmlns="http://www.w3.org/2000/svg"
       className={`${className} shrink-0`}
       role="img"
-      aria-label="Shree Swami Samarth Classes Emblem Placeholder"
+      aria-label="Shree Swami Samarth Classes Emblem"
     >
-      {/* Outer sacred circle */}
       <circle
         cx="32"
         cy="32"
@@ -63,8 +43,6 @@ export function SwamiEmblem({
         strokeDasharray="2 2.5"
         opacity="0.7"
       />
-
-      {/* Stylized 8-petal lotus / aura motif */}
       <path
         d="M32 10C35.5 16 37 21 32 25C27 21 28.5 16 32 10Z"
         fill={fillCore}
@@ -93,8 +71,6 @@ export function SwamiEmblem({
         stroke={strokeMain}
         strokeWidth="1.2"
       />
-
-      {/* Diagonal sacred rays */}
       <path
         d="M16.5 16.5C21.5 18 25 20.5 26 26C20.5 25 18 21.5 16.5 16.5Z"
         stroke={strokeAccent}
@@ -119,8 +95,6 @@ export function SwamiEmblem({
         strokeWidth="1.1"
         opacity="0.85"
       />
-
-      {/* Inner sanctuary ring and stylized Marathi 'श्री' inspired crest */}
       <circle
         cx="32"
         cy="32"

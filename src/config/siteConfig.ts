@@ -1,7 +1,5 @@
 /**
  * Central configuration file for Shree Swami Samarth Classes, Satara.
- * Update the contact placeholders below with official phone, WhatsApp,
- * email, and Google Maps embed URL before publishing.
  */
 
 export const SITE_CONFIG = {
@@ -22,15 +20,7 @@ export const SITE_CONFIG = {
       'One-to-one teaching and individual attention make students active, confident, and enthusiastic learners. Every student receives personal guidance according to their learning needs.',
   },
 
-  // Official contact details for calls and WhatsApp enquiries.
   contact: {
-    phoneDisplay: '+91 70205 06413',
-    phoneHref: 'tel:+917020506413',
-    whatsappNumber: '917020506413',
-    whatsappIsPlaceholder: false,
-    whatsappDefaultMessage:
-      'Namaste Mrs. Anita Katkar, I would like to enquire about admission and fee details at Shree Swami Samarth Classes, Satara.',
-    emailPlaceholder: 'Contact via Phone or WhatsApp',
     addressLines: [
       'Plot No. 26,',
       'Govardhan Colony,',
@@ -41,20 +31,9 @@ export const SITE_CONFIG = {
       'Plot No. 26, Govardhan Colony, Divyanagari, Satara, Maharashtra.',
     googleMapsUrl:
       'https://www.google.com/maps/search/?api=1&query=Govardhan+Colony+Divyanagari+Satara+Maharashtra',
-    // Optional: Paste a real Google Maps iframe embed src here to display the live map directly.
     googleMapsEmbedSrc: '',
   },
-
-  // Official Shri Swami Samarth-inspired institute logo emblem.
-  officialLogoUrl: '/src/assets/images/swami_samarth_logo_1798276079706.jpg',
 } as const;
-
-export function buildWhatsAppUrl(customMessage?: string): string {
-  const message = encodeURIComponent(
-    customMessage ?? SITE_CONFIG.contact.whatsappDefaultMessage,
-  );
-  return `https://wa.me/${SITE_CONFIG.contact.whatsappNumber}?text=${message}`;
-}
 
 export interface NavLinkItem {
   label: string;
@@ -67,7 +46,6 @@ export const NAV_LINKS: NavLinkItem[] = [
   { label: 'Courses', href: '#courses' },
   { label: 'Why Choose Us', href: '#why-choose-us' },
   { label: 'Teacher', href: '#teacher' },
-  { label: 'Gallery', href: '#gallery' },
   { label: 'Contact Us', href: '#contact' },
 ];
 
@@ -241,50 +219,6 @@ export const INSPIRATIONAL_QUOTES: QuoteItem[] = [
     text: 'विद्यार्थ्यांच्या स्वप्नांना योग्य दिशा देणे हेच आमचे ध्येय आहे.',
     language: 'mr',
     label: 'आमचे ध्येय',
-  },
-];
-
-export interface GallerySlot {
-  id: string;
-  title: string;
-  subtitle: string;
-  aspectClass: string;
-  spanClass: string;
-  iconKey: 'portrait' | 'classroom' | 'teaching' | 'students' | 'environment';
-}
-
-export const GALLERY_SLOTS: GallerySlot[] = [
-  {
-    id: 'gallery-classroom',
-    title: 'Classroom',
-    subtitle: 'Clean, focused learning space in Govardhan Colony, Satara',
-    aspectClass: 'aspect-[4/3]',
-    spanClass: '',
-    iconKey: 'classroom',
-  },
-  {
-    id: 'gallery-teaching',
-    title: 'Teaching Activities',
-    subtitle: 'One-to-one explanation and interactive practice sessions',
-    aspectClass: 'aspect-[4/3]',
-    spanClass: '',
-    iconKey: 'teaching',
-  },
-  {
-    id: 'gallery-students',
-    title: 'Students Learning',
-    subtitle: 'Encouraging curiosity, participation, and confidence',
-    aspectClass: 'aspect-[4/3]',
-    spanClass: '',
-    iconKey: 'students',
-  },
-  {
-    id: 'gallery-environment',
-    title: 'Educational Environment',
-    subtitle: 'Calm, welcoming academic atmosphere for 1st to 9th std.',
-    aspectClass: 'aspect-[4/3]',
-    spanClass: '',
-    iconKey: 'environment',
   },
 ];
 

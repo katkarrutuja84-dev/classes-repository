@@ -1,4 +1,4 @@
-import { MapPin, Phone } from 'lucide-react';
+import { MapPin } from 'lucide-react';
 import { NAV_LINKS, SITE_CONFIG } from '../config/siteConfig';
 import { SwamiEmblem } from './SwamiEmblem';
 
@@ -56,12 +56,12 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Address & Contact */}
+          {/* Location */}
           <div className="lg:col-span-4">
             <h3 className="font-editorial text-base font-semibold text-[#EBD191]">
-              Contact & Location
+              Location
             </h3>
-            <div className="mt-4 space-y-4 text-sm text-[#FBF6EE]/80">
+            <div className="mt-4 text-sm text-[#FBF6EE]/80">
               <div className="flex items-start gap-3">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#D9A73D]" />
                 <address className="not-italic leading-relaxed">
@@ -71,22 +71,6 @@ export function Footer() {
                     </span>
                   ))}
                 </address>
-              </div>
-
-              <div className="flex items-start gap-3">
-                <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[#D9A73D]" />
-                <div>
-                  {SITE_CONFIG.contact.phoneHref ? (
-                    <a
-                      href={SITE_CONFIG.contact.phoneHref}
-                      className="tabular-nums transition-colors hover:text-[#EBD191]"
-                    >
-                      {SITE_CONFIG.contact.phoneDisplay}
-                    </a>
-                  ) : (
-                    <p className="tabular-nums">{SITE_CONFIG.contact.phoneDisplay}</p>
-                  )}
-                </div>
               </div>
             </div>
           </div>
