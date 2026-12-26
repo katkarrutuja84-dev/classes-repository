@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+@theme {
+  --color-saffron: #c85a17;
+  --color-saffron-deep: #9c3d0a;
+  --color-saffron-light: #e8893c;
+  --color-maroon: #4a0e17;
+  --color-maroon-deep: #2c070d;
+  --color-maroon-soft: #631824;
+  --color-gold: #b8860b;
+  --color-gold-bright: #d9a73d;
+  --color-gold-pale: #ebd191;
+  --color-cream: #fbf6ee;
+  --color-cream-sand: #f4ebdd;
+  --color-cream-warm: #f6ede0;
+  --color-ivory: #fcf9f4;
+  --color-ink: #2b1416;
+  --color-ink-muted: #614346;
+
+  --font-display: "Playfair Display", "Noto Serif Devanagari", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Devanagari", system-ui, sans-serif;
+  --font-deva-serif: "Noto Serif Devanagari", "Playfair Display", Georgia, serif;
+  --font-deva-sans: "Noto Sans Devanagari", "Plus Jakarta Sans", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    scroll-padding-top: 84px;
+  }
+
+  h1, h2, h3, .font-editorial {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+}
+
+/* Subtle traditional sacred lattice backdrop (extremely low contrast for polish) */
+.bg-sacred-warm {
+  background-color: #fbf6ee;
+  background-image:
+    radial-gradient(ellipse 80% 55% at 88% 12%, rgba(217, 130, 43, 0.14), transparent 62%),
+    radial-gradient(ellipse 60% 50% at 8% 88%, rgba(184, 134, 11, 0.1), transparent 65%);
+}
+
+.bg-maroon-royal {
+  background-color: #430c15;
+  background-image:
+    radial-gradient(ellipse 65% 55% at 85% 20%, rgba(200, 90, 23, 0.22), transparent 60%),
+    radial-gradient(ellipse 55% 45% at 12% 85%, rgba(217, 167, 61, 0.11), transparent 65%);
+}
+
+.bg-saffron-band {
+  background: linear-gradient(125deg, #9d380a 0%, #c85a17 52%, #a84210 100%);
+}
+
+.paper-frame-surface {
+  background-color: #f6efe3;
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(217, 167, 61, 0.11), transparent 48%),
+    radial-gradient(circle at 80% 80%, rgba(200, 90, 23, 0.08), transparent 52%);
+}
+
+/* Smooth fade-up scroll reveal (zero-latency fallback if reduced motion is preferred) */
+.reveal-section {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 600ms cubic-bezier(0.16, 1, 0.3, 1), transform 600ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-section.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal-section {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Decorative quote transition */
+@keyframes quoteFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-quote-in {
+  animation: quoteFadeIn 420ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-quote-in {
+    animation: none;
+  }
+}
